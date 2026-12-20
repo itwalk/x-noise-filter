@@ -39,7 +39,14 @@
   </section>
 
   <section class="group">
-    <label class="label" for="rulesText" data-i18n="rulesLabel">Muted keywords / regex (one per line, # for comments)</label>
+    <div class="rules-hd">
+      <label class="label" for="rulesText" data-i18n="rulesLabel">Muted keywords / regex (one per line, # for comments)</label>
+      <div class="rules-actions">
+        <button type="button" id="exportRules" class="link-btn" data-i18n="exportRules" data-i18n-title="exportRulesTitle" title="Export rules as a .txt file">Export</button>
+        <button type="button" id="importRules" class="link-btn" data-i18n="importRules" data-i18n-title="importRulesTitle" title="Import rules from a .txt file (merged, duplicates skipped)">Import</button>
+      </div>
+    </div>
+    <input type="file" id="importFile" accept=".txt,text/plain" hidden />
     <textarea id="rulesText" rows="10" spellcheck="false"></textarea>
     <div id="rulesHint" class="hint"></div>
   </section>

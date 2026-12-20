@@ -271,6 +271,42 @@
     return null;
   }
 
+  // 合并导入：把 importedText 里尚未出现的规则追加到 existingText 末尾。
+  // 规则按去掉首尾空白后的整行比较，不区分大小写（正则行同样处理）；空行和 # 注释不导入。
+  // 返回 { rulesText, addedCount, skippedCount }，skippedCount 为因重复（已有或导入文件内重复）而跳过的规则数。
+  function mergeRulesText(existingText, importedText) {
+    var existing = existingText == null ? "" : String(existingText);
+    var imported = importedText == null ? "" : String(importedText);
+    if (imported.charCodeAt(0) === 0xfeff) imported = imported.slice(1);
+    if (existing.charCodeAt(0) === 0xfeff) existing = existing.slice(1);
+
+    var seen = {};
+    existing.split(/\r?\n/).forEach(function (line) {
+      var t = line.trim();
+      if (!t || t.charAt(0) === "#") return;
+      seen[t.toLowerCase()] = true;
+    });
+
+    var added = [];
+    var skipped = 0;
+    imported.split(/\r?\n/).forEach(function (line) {
+      var t = line.trim();
+      if (!t || t.charAt(0) === "#") return;
+      var key = t.toLowerCase();
+      if (seen[key]) {
+        skipped++;
+        return;
+      }
+      seen[key] = true;
+      added.push(t);
+    });
+
+    if (!added.length) return { rulesText: existing, addedCount: 0, skippedCount: skipped };
+    var base = existing.replace(/\s+$/, "");
+    var next = base ? base + "\n\n" + added.join("\n") : added.join("\n");
+    return { rulesText: next, addedCount: added.length, skippedCount: skipped };
+  }
+
   var api = {
     DEFAULT_RULES_TEXT: DEFAULT_RULES_TEXT,
     DEFAULT_RULES_BY_LOCALE: DEFAULT_RULES_BY_LOCALE,
@@ -285,6 +321,7 @@
     normalizeConfig: normalizeConfig,
     normalizeKeyword: normalizeKeyword,
     appendKeyword: appendKeyword,
+    mergeRulesText: mergeRulesText,
     MAX_KEYWORD_LENGTH: MAX_KEYWORD_LENGTH,
   };
 

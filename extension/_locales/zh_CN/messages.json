@@ -134,5 +134,45 @@
   },
   "toastFailed": {
     "message": "添加失败，请稍后再试"
+  },
+  "exportRules": {
+    "message": "导出"
+  },
+  "importRules": {
+    "message": "导入"
+  },
+  "exportRulesTitle": {
+    "message": "把词单导出为 .txt 文件"
+  },
+  "importRulesTitle": {
+    "message": "从 .txt 文件导入规则（合并，跳过重复）"
+  },
+  "exported": {
+    "message": "已导出词单"
+  },
+  "imported": {
+    "message": "已导入 $ADDED$ 条规则",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      }
+    }
+  },
+  "importedSkipped": {
+    "message": "已导入 $ADDED$ 条规则（跳过 $SKIPPED$ 条重复）",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
+  },
+  "importedNone": {
+    "message": "没有可导入的新规则"
+  },
+  "importFailed": {
+    "message": "读取文件失败"
   }
 }

@@ -41,7 +41,7 @@
     "message": "1 行の通知に折りたたむ（展開できます）"
   },
   "rulesLabel": {
-    "message": "ミュートキーワード / 正規表現（1 行に 1 つ、# で始まる行はコメント）"
+    "message": "ミュートキーワード / 正規表現"
   },
   "activeRules": {
     "message": "有効なルール $COUNT$ 件",
@@ -134,5 +134,45 @@
   },
   "toastFailed": {
     "message": "追加できませんでした。しばらくしてからもう一度お試しください"
+  },
+  "exportRules": {
+    "message": "エクスポート"
+  },
+  "importRules": {
+    "message": "インポート"
+  },
+  "exportRulesTitle": {
+    "message": "ルールを .txt ファイルにエクスポート"
+  },
+  "importRulesTitle": {
+    "message": ".txt ファイルからルールをインポート（マージ、重複はスキップ）"
+  },
+  "exported": {
+    "message": "ルールをエクスポートしました"
+  },
+  "imported": {
+    "message": "$ADDED$ 件インポートしました",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      }
+    }
+  },
+  "importedSkipped": {
+    "message": "$ADDED$ 件インポートしました（重複 $SKIPPED$ 件スキップ）",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
+  },
+  "importedNone": {
+    "message": "新しく追加するルールはありませんでした"
+  },
+  "importFailed": {
+    "message": "ファイルを読み込めませんでした"
   }
 }

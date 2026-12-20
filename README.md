@@ -18,6 +18,7 @@ Since v1.2.0, the extension automatically follows your browser language: the pop
 - Matched posts can be hidden completely, or collapsed into a one-line notice that you can click to expand.
 - Supports an account whitelist, and your own posts are never filtered.
 - Adapts its interface and starter rules to your browser language (English, Simplified Chinese, Japanese).
+- Export your rule list to a `.txt` file, or import a `.txt` file and merge it into your list. Duplicates are skipped (new in v1.3.0).
 - Uses only the `storage` and `contextMenus` permissions. No network access, no data collection.
 
 ## Preview
@@ -59,6 +60,17 @@ Select a word or phrase in an X post with the mouse, right-click, and choose "Ad
 - After making changes, click "Save & apply". Posts on the page are re-checked immediately, with no reload needed.
 - "Reset defaults" resets the block list to the built-in starter rules for your browser language.
 - The top of the popup shows "Filtered N" for the current page.
+
+### Export and import rules
+
+The **Export** and **Import** buttons sit at the top right of the rules section in the popup.
+
+- **Export** downloads the current rule list as `x-noise-filter-rules.txt` (plain UTF-8 text, same format as the text box, comments included). Use it to back up your list or share it with others.
+- **Import** lets you pick a `.txt` file and merges it into your current list:
+  - Only rules that are not already in your list are appended at the bottom, after a blank line. Your existing rules and comments stay unchanged.
+  - Duplicates are skipped, both rules you already have and repeated lines inside the imported file. The comparison ignores upper/lower case and leading or trailing spaces, and works for regular expressions too.
+  - Blank lines and comment lines (starting with `#`) in the file are not imported.
+  - The merged list is saved and applied right away, with no need to click "Save & apply". A short message reports how many rules were added and how many duplicates were skipped.
 
 ### Rule syntax
 

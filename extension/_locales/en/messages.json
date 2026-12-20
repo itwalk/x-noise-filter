@@ -134,5 +134,45 @@
   },
   "toastFailed": {
     "message": "Could not add, please try again"
+  },
+  "exportRules": {
+    "message": "Export"
+  },
+  "importRules": {
+    "message": "Import"
+  },
+  "exportRulesTitle": {
+    "message": "Export rules as a .txt file"
+  },
+  "importRulesTitle": {
+    "message": "Import rules from a .txt file (merged, duplicates skipped)"
+  },
+  "exported": {
+    "message": "Exported rules"
+  },
+  "imported": {
+    "message": "Imported $ADDED$ rules",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      }
+    }
+  },
+  "importedSkipped": {
+    "message": "Imported $ADDED$ rules ($SKIPPED$ duplicates skipped)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
+  },
+  "importedNone": {
+    "message": "No new rules to import"
+  },
+  "importFailed": {
+    "message": "Could not read the file"
   }
 }

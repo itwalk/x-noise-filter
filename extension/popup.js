@@ -24,8 +24,8 @@
     }
     var dict = FALLBACK[LANG] || FALLBACK.en;
     var msg = dict[key] != null ? dict[key] : FALLBACK.en[key] || key;
-    return msg.replace(/\$(COUNT|LINES|RULE|WORD)\$/g, function (m, name) {
-      var i = { COUNT: 0, LINES: 1, RULE: 0, WORD: 0 }[name];
+    return msg.replace(/\$(COUNT|LINES|RULE|WORD|ADDED|SKIPPED)\$/g, function (m, name) {
+      var i = { COUNT: 0, LINES: 1, RULE: 0, WORD: 0, ADDED: 0, SKIPPED: 1 }[name];
       return args && args[i] != null ? args[i] : m;
     });
   }
@@ -55,6 +55,15 @@
       resetDefaults: "Reset defaults",
       saved: "Saved",
       resetDone: "Defaults restored",
+      exportRules: "Export",
+      importRules: "Import",
+      exportRulesTitle: "Export rules as a .txt file",
+      importRulesTitle: "Import rules from a .txt file (merged, duplicates skipped)",
+      exported: "Exported rules",
+      imported: "Imported $ADDED$ rules",
+      importedSkipped: "Imported $ADDED$ rules ($SKIPPED$ duplicates skipped)",
+      importedNone: "No new rules to import",
+      importFailed: "Could not read the file",
     },
     zh: {
       extName: "X 降噪过滤",
@@ -79,6 +88,15 @@
       resetDefaults: "恢复默认词单",
       saved: "已保存",
       resetDone: "已恢复默认词单",
+      exportRules: "导出",
+      importRules: "导入",
+      exportRulesTitle: "把词单导出为 .txt 文件",
+      importRulesTitle: "从 .txt 文件导入规则（合并，跳过重复）",
+      exported: "已导出词单",
+      imported: "已导入 $ADDED$ 条规则",
+      importedSkipped: "已导入 $ADDED$ 条规则（跳过 $SKIPPED$ 条重复）",
+      importedNone: "没有可导入的新规则",
+      importFailed: "读取文件失败",
     },
     ja: {
       extName: "X ノイズフィルター",
@@ -92,7 +110,7 @@
       hideMode: "非表示の方法",
       hideCompletely: "完全に非表示",
       collapseNotice: "1 行の通知に折りたたむ（展開できます）",
-      rulesLabel: "ミュートキーワード / 正規表現（1 行に 1 つ、# で始まる行はコメント）",
+      rulesLabel: "ミュートキーワード / 正規表現",
       activeRules: "有効なルール $COUNT$ 件",
       activeRulesOne: "有効なルール 1 件",
       invalidRegex: "正規表現の誤り $COUNT$ 件を無視しました（$LINES$ 行目）",
@@ -103,6 +121,15 @@
       resetDefaults: "初期ルールに戻す",
       saved: "保存しました",
       resetDone: "初期ルールに戻しました",
+      exportRules: "エクスポート",
+      importRules: "インポート",
+      exportRulesTitle: "ルールを .txt ファイルにエクスポート",
+      importRulesTitle: ".txt ファイルからルールをインポート（マージ、重複はスキップ）",
+      exported: "ルールをエクスポートしました",
+      imported: "$ADDED$ 件インポートしました",
+      importedSkipped: "$ADDED$ 件インポートしました（重複 $SKIPPED$ 件スキップ）",
+      importedNone: "新しく追加するルールはありませんでした",
+      importFailed: "ファイルを読み込めませんでした",
     },
   };
 
@@ -110,6 +137,9 @@
     document.documentElement.lang = LANG === "zh" ? "zh-CN" : LANG;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
@@ -224,6 +254,63 @@
     updateRulesHint();
     save(t("resetDone"));
   });
+  // ---------- 导出 / 导入 .txt 词单 ----------
+  var exportBtn = $("exportRules");
+  var importBtn = $("importRules");
+  var importFile = $("importFile");
+
+  exportBtn.addEventListener("click", function () {
+    var text = els.rulesText.value;
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "x-noise-filter-rules.txt";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast(t("exported"));
+  });
+
+  importBtn.addEventListener("click", function () {
+    importFile.click();
+  });
+
+  function importResultMessage(res) {
+    if (!res.addedCount) return t("importedNone");
+    if (res.skippedCount) return t("importedSkipped", [res.addedCount, res.skippedCount]);
+    return t("imported", [res.addedCount]);
+  }
+
+  importFile.addEventListener("change", function () {
+    var file = importFile.files && importFile.files[0];
+    if (!file) return;
+    file
+      .text()
+      .then(function (text) {
+        var res = XF.mergeRulesText(els.rulesText.value, text);
+        if (res.addedCount) {
+          els.rulesText.value = res.rulesText;
+          updateRulesHint();
+          // 立即写入本地存储，内容脚本监听到变化后会重新过滤已打开的 X 页面
+          chrome.storage.local.set({ rulesText: res.rulesText }, function () {
+            void chrome.runtime.lastError;
+            setTimeout(refreshStats, 300);
+          });
+        }
+        toast(importResultMessage(res));
+      })
+      .catch(function () {
+        toast(t("importFailed"));
+      })
+      .then(function () {
+        // 清空，保证下次选择同一个文件也会触发 change
+        importFile.value = "";
+      });
+  });
+
   els.homeOnly.addEventListener("change", syncSubOption);
   els.rulesText.addEventListener("input", updateRulesHint);
 
