@@ -1,76 +1,82 @@
-# X 降噪过滤 (X Noise Filter)
+# X Noise Filter (X 降噪过滤)
 
-![X 降噪过滤](docs/images/banner.png)
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-一个只在本地运行的 Chrome / Edge 扩展，用来过滤 X（x.com / twitter.com）时间线里的中文垃圾营销帖。
+![X Noise Filter](docs/images/banner.png)
 
-写这个扩展是因为 X 原生的「已隐藏的字词」对没有空格的中文句子经常漏匹。比如「把这个链接直接丢给AI」，`丢给AI` 前面紧挨着「直接」，X 常常识别不出来。这个扩展基于 Manifest V3，不联网，在本地按子串和正则匹配，前后有没有空格都能命中。
+A Chrome / Edge extension that runs entirely on your machine and filters spammy marketing posts out of the X (x.com / twitter.com) timeline.
 
-## 功能
+I built it because X's built-in "Muted words" often misses Chinese phrases sitting in the middle of a sentence with no spaces around them. In 「把这个链接直接丢给AI」, for example, `丢给AI` comes right after 「直接」, and X frequently fails to catch it. The extension is built on Manifest V3, never goes online, and matches substrings and regular expressions locally, so a phrase is caught whether or not it has spaces around it.
 
-- 按中文子串匹配（不区分大小写），也支持 `/正则/`，夹在句子中间的词一样能命中。
-- 在帖子上划选一个词，右键选「添加到 X 降噪过滤」，就会加进屏蔽词列表并马上生效（v1.1.0 新增）。
-- 默认只在首页生效；还可以选择只过滤「为你推荐」，「正在关注」不受影响。
-- 命中的帖子可以彻底隐藏，也可以折叠成一行提示，点一下就能展开。
-- 支持白名单账号；自己发的帖子始终不过滤。
-- 只用 `storage` 和 `contextMenus` 两个权限，不联网，不收集任何数据。
+> Note: The popup UI and the 32 built-in starter rules are currently in Chinese. Your own keywords and regular expressions work in any language. This is especially useful for Chinese, Japanese and other languages that don't put spaces between words, where X's native muted words often miss.
 
-## 界面预览
+## Features
 
-<img src="docs/images/popup.png" width="360" alt="X 降噪过滤设置弹窗" />
+- Matches Chinese text by substring (case-insensitive) and also supports `/regex/`, so words in the middle of a sentence are caught too.
+- Select a word in a post and right-click "添加到 X 降噪过滤" ("Add to X Noise Filter") to add it to your block list. It takes effect immediately (new in v1.1.0).
+- Filters only the home timeline by default. You can also limit it to "For you", leaving "Following" untouched.
+- Matched posts can be hidden completely, or collapsed into a one-line notice that you can click to expand.
+- Supports an account whitelist, and your own posts are never filtered.
+- Uses only the `storage` and `contextMenus` permissions. No network access, no data collection.
 
-## 安装
+## Preview
 
-1. 到 [Releases](https://github.com/lvsike/x-noise-filter/releases/latest) 下载最新的 `x-noise-filter-vX.Y.Z.zip` 并解压，得到 `x-noise-filter-ext` 文件夹。装好以后不要删除或移动这个文件夹。
-2. 在浏览器地址栏打开 `chrome://extensions`（Edge 打开 `edge://extensions`）。
-3. 打开「开发者模式」（Chrome 在右上角，Edge 在左侧）。
-4. 点击「加载已解压的扩展程序」，选择解压出来的 `x-noise-filter-ext` 文件夹。
-5. 打开或刷新 <https://x.com/home>，点浏览器工具栏上的扩展图标就能设置。建议把图标固定在工具栏上。
+<img src="docs/images/popup.png" width="360" alt="X Noise Filter settings popup" />
 
-也可以直接用这个仓库：`git clone https://github.com/lvsike/x-noise-filter.git`，然后在第 4 步选择里面的 `extension` 文件夹。
+## Installation
 
-更新时，用新版文件覆盖原来的文件夹，再到扩展管理页点一下「X 降噪过滤」卡片上的刷新图标就行，已经保存的设置会保留。
+1. Download the latest `x-noise-filter-vX.Y.Z.zip` from [Releases](https://github.com/lvsike/x-noise-filter/releases/latest) and unzip it to get the `x-noise-filter-ext` folder. Don't delete or move this folder after installing.
+2. Open `chrome://extensions` in the address bar (`edge://extensions` on Edge).
+3. Turn on "Developer mode" (top right in Chrome, left side in Edge).
+4. Click "Load unpacked" and select the unzipped `x-noise-filter-ext` folder.
+5. Open or refresh <https://x.com/home> and click the extension icon in the browser toolbar to change settings. Pinning the icon to the toolbar is recommended.
 
-## 使用
+You can also use this repository directly: `git clone https://github.com/lvsike/x-noise-filter.git`, then select its `extension` folder in step 4.
 
-### 右键划词添加
+To update, overwrite the old folder with the new files, then click the reload icon on the "X 降噪过滤" card on the extensions page. Your saved settings are kept.
 
-在 X 的帖子上用鼠标选中一个词或短语，右键点击，选「添加到 X 降噪过滤：“…”」。这个词会追加到屏蔽词列表末尾，当前页面上的帖子会马上重新过滤，右下角会提示结果。
+## Usage
 
-- 选中文字里的换行和制表符会合并成一个空格，首尾空白会去掉。
-- 已经在列表里的词（不区分大小写）不会重复添加。
-- 选中超过 100 字时不会添加，会提示只选关键词。
-- 以 `#` 开头的选中文字会被当成注释，不要这样添加。
+### Add words from the right-click menu
 
-### 弹窗设置
+Select a word or phrase in an X post with the mouse, right-click, and choose 「添加到 X 降噪过滤：“…”」. The word is appended to the end of the block list, the posts on the current page are filtered again right away, and a message in the bottom-right corner shows the result.
 
-- **启用过滤**：总开关。
-- **仅在首页生效**：默认开启，只在首页（`/home`）过滤，个人主页、详情页和搜索页不受影响。
-- **仅过滤「为你推荐」（不影响正在关注）**：默认关闭。开启后，在首页切到「正在关注」时会恢复显示。
-- **隐藏方式**：
-  - 彻底隐藏：直接不显示命中的帖子（默认）。
-  - 折叠为一行提示（可点开）：显示「已隐藏：命中「xxx」 · 显示」，点「显示」可以展开这条帖子。
-- **白名单账号**：每行一个 `@用户名`，这些账号的帖子不过滤。
-- 改完点「保存并立即生效」，页面上的帖子会马上重新判断，不用刷新。
-- 「恢复默认词单」会把屏蔽词恢复成内置的默认规则。
-- 弹窗顶部会显示「当前页已过滤 N 条」。
+- Line breaks and tabs in the selection are merged into a single space, and leading and trailing whitespace is removed.
+- Words already on the list (case-insensitive) are not added twice.
+- Selections longer than 100 characters are not added; you'll be asked to select just the keyword.
+- Selected text that starts with `#` is treated as a comment, so don't add words that way.
 
-### 规则写法
+### Popup settings
 
-屏蔽词每行一条：
+The labels below are shown in Chinese in the popup; the English meaning is in brackets.
 
-| 写法 | 含义 |
+- **启用过滤** (Enable filtering): the master switch.
+- **仅在首页生效** (Home timeline only): on by default. Filters only the home page (`/home`); profiles, post detail pages and search results are left alone.
+- **仅过滤「为你推荐」（不影响正在关注）** (Filter "For you" only, not "Following"): off by default. When on, posts reappear when you switch to "Following" on the home page.
+- **隐藏方式** (Hide mode):
+  - **彻底隐藏** (Hide completely): matched posts are not shown at all (default).
+  - **折叠为一行提示（可点开）** (Collapse into a one-line notice, click to expand): shows 「已隐藏：命中「xxx」 · 显示」 ("Hidden: matched 'xxx' · Show"). Click 「显示」 to expand the post.
+- **白名单账号** (Whitelist accounts): one `@username` per line. Posts from these accounts are not filtered.
+- After making changes, click 「保存并立即生效」 ("Save and apply now"). Posts on the page are re-checked immediately, with no reload needed.
+- 「恢复默认词单」 ("Restore default list") resets the block list to the built-in default rules.
+- The top of the popup shows 「当前页已过滤 N 条」 ("N filtered on this page").
+
+### Rule syntax
+
+One rule per line:
+
+| Syntax | Meaning |
 | --- | --- |
-| `保姆级` | 普通文字，按子串匹配，不区分大小写 |
-| `/(丢给|喂给|复制给|发给)\s*AI/i` | 以 `/` 开头、以 `/` 或 `/` 加标志结尾的行，按正则处理 |
-| `# 注释` | 以 `#` 开头的行是注释 |
-| 空行 | 忽略 |
+| `保姆级` | Plain text, matched as a case-insensitive substring |
+| `/(丢给\|喂给\|复制给\|发给)\s*AI/i` | A line starting with `/` and ending with `/` or `/` plus flags is treated as a regular expression |
+| `# 注释` | A line starting with `#` is a comment |
+| Empty line | Ignored |
 
-写错的正则会被忽略，弹窗下方会提示是第几行。
+Invalid regular expressions are ignored, and the popup shows which line is wrong.
 
-## 默认规则
+## Default rules
 
-内置 32 条默认规则，可以随意增删：
+The extension ships with 32 default rules (in Chinese), which you can add to or remove freely:
 
 ```text
 # 「喂给 AI」套路
@@ -114,31 +120,31 @@
 暴利
 ```
 
-注意：扩展只能看到帖子里的文字（正文、引用帖、链接卡片标题等），识别不了图片里的文字。
+Note: The extension can only see the text in a post (the body, quoted posts, link card titles, and so on). It cannot read text inside images.
 
-## 隐私与权限
+## Privacy and permissions
 
-- `storage`：把你的规则和设置保存在浏览器本地（`chrome.storage.local`）。
-- `contextMenus`：在右键菜单里加一项「添加到 X 降噪过滤」。
-- 扩展不发起任何网络请求，不收集、不上传任何信息。所有规则和设置只存在你自己的浏览器里。
+- `storage`: saves your rules and settings locally in the browser (`chrome.storage.local`).
+- `contextMenus`: adds an "添加到 X 降噪过滤" item to the right-click menu.
+- The extension makes no network requests and does not collect or upload any information. All rules and settings stay in your own browser.
 
-## 目录结构
+## Project structure
 
 ```text
 extension/
-  manifest.json       扩展配置
-  rules-default.js    默认规则和规则解析 / 匹配
-  background.js       右键菜单：选中文字快速添加屏蔽词
-  content.js          页面过滤逻辑
-  content.css         折叠提示条样式
-  popup.html/.js/.css 设置弹窗
-  icons/              扩展图标
+  manifest.json       Extension manifest
+  rules-default.js    Default rules and rule parsing / matching
+  background.js       Right-click menu: add selected text as a blocked word
+  content.js          Page filtering logic
+  content.css         Styles for the collapsed notice bar
+  popup.html/.js/.css Settings popup
+  icons/              Extension icons
 ```
 
-## 反馈
+## Feedback
 
-遇到问题或有建议，欢迎提 [Issue](https://github.com/lvsike/x-noise-filter/issues)。
+If you run into a problem or have a suggestion, please open an [Issue](https://github.com/lvsike/x-noise-filter/issues).
 
-## 许可证
+## License
 
 [MIT](LICENSE)
