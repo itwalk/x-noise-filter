@@ -27,13 +27,13 @@ v1.2.0 から、拡張機能はブラウザの言語に自動で合わせます�
 
 ## インストール
 
-1. [Releases](https://github.com/lvsike/x-noise-filter/releases/latest) から最新の `x-noise-filter-vX.Y.Z.zip` をダウンロードして解凍すると、`x-noise-filter-ext` フォルダーができます。インストール後は、このフォルダーを削除したり移動したりしないでください。
+1. [Releases](https://github.com/itwalk/x-noise-filter/releases/latest) から最新の `x-noise-filter-vX.Y.Z.zip` をダウンロードして解凍すると、`x-noise-filter-ext` フォルダーができます。インストール後は、このフォルダーを削除したり移動したりしないでください。
 2. アドレスバーに `chrome://extensions` と入力して開きます（Edge の場合は `edge://extensions`）。
 3. 「デベロッパー モード」をオンにします（Chrome では右上、Edge では左側）。
 4. 「パッケージ化されていない拡張機能を読み込む」をクリックし、解凍した `x-noise-filter-ext` フォルダーを選びます。
 5. <https://x.com/home> を開くか再読み込みし、ブラウザのツールバーにある拡張機能のアイコンをクリックすると設定できます。アイコンはツールバーに固定しておくのがおすすめです。
 
-このリポジトリを直接使うこともできます。`git clone https://github.com/lvsike/x-noise-filter.git` を実行し、手順 4 で中の `extension` フォルダーを選んでください。
+このリポジトリを直接使うこともできます。`git clone https://github.com/itwalk/x-noise-filter.git` を実行し、手順 4 で中の `extension` フォルダーを選んでください。
 
 更新するときは、新しいファイルで元のフォルダーを上書きし、拡張機能の管理ページで「X ノイズフィルター」のカードにある再読み込みアイコンをクリックすれば完了です。保存済みの設定はそのまま残ります。
 
@@ -143,7 +143,7 @@ extension/
 
 ## フィードバック
 
-問題を見つけた場合や提案がある場合は、[Issue](https://github.com/lvsike/x-noise-filter/issues) を立ててください。
+問題を見つけた場合や提案がある場合は、[Issue](https://github.com/itwalk/x-noise-filter/issues) を立ててください。
 
 ## ライセンス
 

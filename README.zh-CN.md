@@ -27,13 +27,13 @@ v1.2.0 起，扩展会按浏览器语言自动切换：设置弹窗、右键菜�
 
 ## 安装
 
-1. 到 [Releases](https://github.com/lvsike/x-noise-filter/releases/latest) 下载最新的 `x-noise-filter-vX.Y.Z.zip` 并解压，得到 `x-noise-filter-ext` 文件夹。装好以后不要删除或移动这个文件夹。
+1. 到 [Releases](https://github.com/itwalk/x-noise-filter/releases/latest) 下载最新的 `x-noise-filter-vX.Y.Z.zip` 并解压，得到 `x-noise-filter-ext` 文件夹。装好以后不要删除或移动这个文件夹。
 2. 在浏览器地址栏打开 `chrome://extensions`（Edge 打开 `edge://extensions`）。
 3. 打开「开发者模式」（Chrome 在右上角，Edge 在左侧）。
 4. 点击「加载已解压的扩展程序」，选择解压出来的 `x-noise-filter-ext` 文件夹。
 5. 打开或刷新 <https://x.com/home>，点浏览器工具栏上的扩展图标就能设置。建议把图标固定在工具栏上。
 
-也可以直接用这个仓库：`git clone https://github.com/lvsike/x-noise-filter.git`，然后在第 4 步选择里面的 `extension` 文件夹。
+也可以直接用这个仓库：`git clone https://github.com/itwalk/x-noise-filter.git`，然后在第 4 步选择里面的 `extension` 文件夹。
 
 更新时，用新版文件覆盖原来的文件夹，再到扩展管理页点一下「X 降噪过滤」卡片上的刷新图标就行，已经保存的设置会保留。
 
@@ -157,7 +157,7 @@ extension/
 
 ## 反馈
 
-遇到问题或有建议，欢迎提 [Issue](https://github.com/lvsike/x-noise-filter/issues)。
+遇到问题或有建议，欢迎提 [Issue](https://github.com/itwalk/x-noise-filter/issues)。
 
 ## 许可证
 

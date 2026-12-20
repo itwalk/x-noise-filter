@@ -27,13 +27,13 @@ Since v1.2.0, the extension automatically follows your browser language: the pop
 
 ## Installation
 
-1. Download the latest `x-noise-filter-vX.Y.Z.zip` from [Releases](https://github.com/lvsike/x-noise-filter/releases/latest) and unzip it to get the `x-noise-filter-ext` folder. Don't delete or move this folder after installing.
+1. Download the latest `x-noise-filter-vX.Y.Z.zip` from [Releases](https://github.com/itwalk/x-noise-filter/releases/latest) and unzip it to get the `x-noise-filter-ext` folder. Don't delete or move this folder after installing.
 2. Open `chrome://extensions` in the address bar (`edge://extensions` on Edge).
 3. Turn on "Developer mode" (top right in Chrome, left side in Edge).
 4. Click "Load unpacked" and select the unzipped `x-noise-filter-ext` folder.
 5. Open or refresh <https://x.com/home> and click the extension icon in the browser toolbar to change settings. Pinning the icon to the toolbar is recommended.
 
-You can also use this repository directly: `git clone https://github.com/lvsike/x-noise-filter.git`, then select its `extension` folder in step 4.
+You can also use this repository directly: `git clone https://github.com/itwalk/x-noise-filter.git`, then select its `extension` folder in step 4.
 
 To update, overwrite the old folder with the new files, then click the reload icon on the "X Noise Filter" card on the extensions page. Your saved settings are kept.
 
@@ -144,7 +144,7 @@ extension/
 
 ## Feedback
 
-If you run into a problem or have a suggestion, please open an [Issue](https://github.com/lvsike/x-noise-filter/issues).
+If you run into a problem or have a suggestion, please open an [Issue](https://github.com/itwalk/x-noise-filter/issues).
 
 ## License
 
