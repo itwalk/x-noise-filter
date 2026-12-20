@@ -1,0 +1,62 @@
+/* X 降噪过滤 —— 折叠提示条 */
+.xnf-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgb(83, 100, 113);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.xnf-bar-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xnf-bar-btn {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  margin: 0;
+  font: inherit;
+  color: rgb(29, 155, 240);
+  cursor: pointer;
+}
+.xnf-bar-btn:hover {
+  text-decoration: underline;
+}
+@media (prefers-color-scheme: dark) {
+  .xnf-bar {
+    color: rgb(139, 152, 165);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* 右键添加屏蔽词后的右下角提示 */
+.xnf-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999999;
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.xnf-toast.xnf-toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}

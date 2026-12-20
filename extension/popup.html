@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X 降噪过滤</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hd">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="20" height="20" />
+      <h1>X 降噪过滤</h1>
+    </div>
+    <span id="status" class="pill">当前页已过滤 – 条</span>
+  </header>
+
+  <section class="group">
+    <label class="row switch-row">
+      <span class="label strong">启用过滤</span>
+      <input type="checkbox" id="enabled" class="switch" />
+    </label>
+    <label class="row switch-row">
+      <span class="label">仅在首页生效</span>
+      <input type="checkbox" id="homeOnly" class="switch" />
+    </label>
+    <label class="row switch-row sub" id="onlyForYouRow">
+      <span class="label">仅过滤「为你推荐」（不影响正在关注）</span>
+      <input type="checkbox" id="onlyForYou" class="switch" />
+    </label>
+  </section>
+
+  <section class="group">
+    <div class="label">隐藏方式</div>
+    <div class="radios">
+      <label class="radio"><input type="radio" name="hideMode" value="hide" /> 彻底隐藏</label>
+      <label class="radio"><input type="radio" name="hideMode" value="collapse" /> 折叠为一行提示（可点开）</label>
+    </div>
+  </section>
+
+  <section class="group">
+    <label class="label" for="rulesText">屏蔽词 / 正则（每行一条，# 开头为注释）</label>
+    <textarea id="rulesText" rows="10" spellcheck="false"></textarea>
+    <div id="rulesHint" class="hint"></div>
+  </section>
+
+  <section class="group">
+    <label class="label" for="whitelistText">白名单账号（每行一个 @用户名，可选）</label>
+    <textarea id="whitelistText" rows="3" spellcheck="false" placeholder="@someone"></textarea>
+  </section>
+
+  <footer class="ft">
+    <button id="save" class="btn primary">保存并立即生效</button>
+    <button id="reset" class="btn">恢复默认词单</button>
+    <span id="toast" class="toast" aria-live="polite"></span>
+  </footer>
+
+  <script src="rules-default.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
