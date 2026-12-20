@@ -10,7 +10,7 @@
   line-height: 18px;
   color: rgb(83, 100, 113);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
 }
 .xnf-bar-text {
   overflow: hidden;
@@ -49,7 +49,7 @@
   color: #ffffff;
   font-size: 14px;
   line-height: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   pointer-events: none;
   opacity: 0;

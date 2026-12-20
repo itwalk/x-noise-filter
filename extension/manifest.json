@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "X 降噪过滤",
-  "version": "1.1.0",
-  "description": "在 X 上按子串或正则精准过滤垃圾营销帖，补上原生「已隐藏的字词」对中文分词的漏网。纯本地运行，不联网。",
+  "name": "__MSG_extName__",
+  "version": "1.2.0",
+  "default_locale": "en",
+  "description": "__MSG_extDesc__",
   "permissions": [
     "storage",
     "contextMenus"
@@ -24,7 +25,7 @@
     }
   ],
   "action": {
-    "default_title": "X 降噪过滤",
+    "default_title": "__MSG_extName__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

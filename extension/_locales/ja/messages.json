@@ -1,0 +1,138 @@
+{
+  "extName": {
+    "message": "X ノイズフィルター"
+  },
+  "extDesc": {
+    "message": "X 上の宣伝スパム投稿を部分一致や正規表現で絞り込みます。X 標準のミュートキーワードが見逃しがちな、文の途中にある語句も拾えます。ローカルだけで動作し、通信しません。"
+  },
+  "statusNotOnX": {
+    "message": "X のページではありません"
+  },
+  "statusDisabled": {
+    "message": "フィルタリングはオフです"
+  },
+  "statusOutOfScope": {
+    "message": "このページは対象外です"
+  },
+  "statusFiltered": {
+    "message": "$COUNT$件を非表示",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableFiltering": {
+    "message": "フィルタリングを有効にする"
+  },
+  "homeOnly": {
+    "message": "ホームタイムラインのみ"
+  },
+  "onlyForYou": {
+    "message": "「おすすめ」のみ対象（「フォロー中」はそのまま）"
+  },
+  "hideMode": {
+    "message": "非表示の方法"
+  },
+  "hideCompletely": {
+    "message": "完全に非表示"
+  },
+  "collapseNotice": {
+    "message": "1 行の通知に折りたたむ（展開できます）"
+  },
+  "rulesLabel": {
+    "message": "ミュートキーワード / 正規表現（1 行に 1 つ、# で始まる行はコメント）"
+  },
+  "activeRules": {
+    "message": "有効なルール $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "activeRulesOne": {
+    "message": "有効なルール 1 件"
+  },
+  "invalidRegex": {
+    "message": "正規表現の誤り $COUNT$ 件を無視しました（$LINES$ 行目）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "lines": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidRegexPlural": {
+    "message": "正規表現の誤り $COUNT$ 件を無視しました（$LINES$ 行目）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "lines": {
+        "content": "$2"
+      }
+    }
+  },
+  "listSeparator": {
+    "message": "、"
+  },
+  "whitelistLabel": {
+    "message": "ホワイトリストのアカウント（1 行に 1 つ @ユーザー名、任意）"
+  },
+  "saveApply": {
+    "message": "保存して反映"
+  },
+  "resetDefaults": {
+    "message": "初期ルールに戻す"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "resetDone": {
+    "message": "初期ルールに戻しました"
+  },
+  "menuAdd": {
+    "message": "X ノイズフィルターに追加：「%s」"
+  },
+  "barHidden": {
+    "message": "X ノイズフィルターで非表示（一致：$RULE$）",
+    "placeholders": {
+      "rule": {
+        "content": "$1"
+      }
+    }
+  },
+  "barShow": {
+    "message": "表示"
+  },
+  "toastAdded": {
+    "message": "「$WORD$」をフィルターに追加しました",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastDuplicate": {
+    "message": "すでにフィルターに登録されています：「$WORD$」",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastTooLong": {
+    "message": "選択範囲が長すぎます（最大 $COUNT$ 文字）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastFailed": {
+    "message": "追加できませんでした。しばらくしてからもう一度お試しください"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "extName": {
+    "message": "X Noise Filter"
+  },
+  "extDesc": {
+    "message": "Filters spammy marketing posts on X by substring or regex, and catches phrases in the middle of a sentence that X's built-in muted words often miss. Runs locally, never goes online."
+  },
+  "statusNotOnX": {
+    "message": "Not on X"
+  },
+  "statusDisabled": {
+    "message": "Filtering off"
+  },
+  "statusOutOfScope": {
+    "message": "Not filtering this page"
+  },
+  "statusFiltered": {
+    "message": "Filtered $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableFiltering": {
+    "message": "Enable filtering"
+  },
+  "homeOnly": {
+    "message": "Home timeline only"
+  },
+  "onlyForYou": {
+    "message": "Only filter \"For you\" (keep Following)"
+  },
+  "hideMode": {
+    "message": "Hide mode"
+  },
+  "hideCompletely": {
+    "message": "Hide completely"
+  },
+  "collapseNotice": {
+    "message": "Collapse to a one-line notice (expandable)"
+  },
+  "rulesLabel": {
+    "message": "Muted keywords / regex (one per line, # for comments)"
+  },
+  "activeRules": {
+    "message": "$COUNT$ active rules",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "activeRulesOne": {
+    "message": "1 active rule"
+  },
+  "invalidRegex": {
+    "message": "$COUNT$ invalid regex ignored (line $LINES$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "lines": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidRegexPlural": {
+    "message": "$COUNT$ invalid regexes ignored (lines $LINES$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "lines": {
+        "content": "$2"
+      }
+    }
+  },
+  "listSeparator": {
+    "message": ", "
+  },
+  "whitelistLabel": {
+    "message": "Whitelisted accounts (one @username per line, optional)"
+  },
+  "saveApply": {
+    "message": "Save & apply"
+  },
+  "resetDefaults": {
+    "message": "Reset defaults"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "resetDone": {
+    "message": "Defaults restored"
+  },
+  "menuAdd": {
+    "message": "Add to X Noise Filter: \"%s\""
+  },
+  "barHidden": {
+    "message": "Hidden by X Noise Filter (matched: $RULE$)",
+    "placeholders": {
+      "rule": {
+        "content": "$1"
+      }
+    }
+  },
+  "barShow": {
+    "message": "Show"
+  },
+  "toastAdded": {
+    "message": "Added \"$WORD$\" to filter",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastDuplicate": {
+    "message": "Already in filter list: \"$WORD$\"",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastTooLong": {
+    "message": "Selection is too long (max $COUNT$ chars)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastFailed": {
+    "message": "Could not add, please try again"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "extName": {
+    "message": "X 降噪过滤"
+  },
+  "extDesc": {
+    "message": "在 X 上按子串或正则精准过滤垃圾营销帖，补上原生「已隐藏的字词」对中文分词的漏网。纯本地运行，不联网。"
+  },
+  "statusNotOnX": {
+    "message": "未在 X 页面"
+  },
+  "statusDisabled": {
+    "message": "已关闭过滤"
+  },
+  "statusOutOfScope": {
+    "message": "当前页不在过滤范围"
+  },
+  "statusFiltered": {
+    "message": "当前页已过滤 $COUNT$ 条",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableFiltering": {
+    "message": "启用过滤"
+  },
+  "homeOnly": {
+    "message": "仅在首页生效"
+  },
+  "onlyForYou": {
+    "message": "仅过滤「为你推荐」（不影响正在关注）"
+  },
+  "hideMode": {
+    "message": "隐藏方式"
+  },
+  "hideCompletely": {
+    "message": "彻底隐藏"
+  },
+  "collapseNotice": {
+    "message": "折叠为一行提示（可点开）"
+  },
+  "rulesLabel": {
+    "message": "屏蔽词 / 正则（每行一条，# 开头为注释）"
+  },
+  "activeRules": {
+    "message": "共 $COUNT$ 条有效规则",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "activeRulesOne": {
+    "message": "共 1 条有效规则"
+  },
+  "invalidRegex": {
+    "message": "$COUNT$ 条正则有误已忽略（第 $LINES$ 行）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "lines": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidRegexPlural": {
+    "message": "$COUNT$ 条正则有误已忽略（第 $LINES$ 行）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "lines": {
+        "content": "$2"
+      }
+    }
+  },
+  "listSeparator": {
+    "message": "、"
+  },
+  "whitelistLabel": {
+    "message": "白名单账号（每行一个 @用户名，可选）"
+  },
+  "saveApply": {
+    "message": "保存并立即生效"
+  },
+  "resetDefaults": {
+    "message": "恢复默认词单"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "resetDone": {
+    "message": "已恢复默认词单"
+  },
+  "menuAdd": {
+    "message": "添加到 X 降噪过滤：“%s”"
+  },
+  "barHidden": {
+    "message": "已隐藏：命中「$RULE$」",
+    "placeholders": {
+      "rule": {
+        "content": "$1"
+      }
+    }
+  },
+  "barShow": {
+    "message": "显示"
+  },
+  "toastAdded": {
+    "message": "已添加屏蔽词：「$WORD$」",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastDuplicate": {
+    "message": "已在屏蔽列表中：「$WORD$」",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastTooLong": {
+    "message": "选中的文字太长（超过 $COUNT$ 字），请只选关键词",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastFailed": {
+    "message": "添加失败，请稍后再试"
+  }
+}

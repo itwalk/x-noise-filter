@@ -19,6 +19,28 @@
   var lastPath = location.pathname;
   var lastForYou = null;
 
+  // ---------- 界面文案（跟随浏览器语言） ----------
+  var LANG = XF.detectLocale();
+  var FALLBACK = {
+    en: { barHidden: "Hidden by X Noise Filter (matched: $RULE$)", barShow: "Show" },
+    zh: { barHidden: "已隐藏：命中「$RULE$」", barShow: "显示" },
+    ja: { barHidden: "X ノイズフィルターで非表示（一致：$RULE$）", barShow: "表示" },
+  };
+  function t(key, subs) {
+    var args = subs == null ? [] : [].concat(subs).map(String);
+    try {
+      if (chrome.i18n && chrome.i18n.getMessage) {
+        var s = chrome.i18n.getMessage(key, args);
+        if (s) return s;
+      }
+    } catch (e) {}
+    var msg = (FALLBACK[LANG] || FALLBACK.en)[key] || key;
+    return msg.replace(/\$RULE\$/g, function (m) { return args[0] != null ? args[0] : m; });
+  }
+  function barText(label) {
+    return t("barHidden", [label]);
+  }
+
   function rebuildDerived() {
     rules = XF.parseRules(config.rulesText).rules;
     whitelist = XF.parseWhitelist(config.whitelistText);
@@ -40,8 +62,15 @@
       var selected = lists[i].querySelector('[role="tab"][aria-selected="true"]');
       if (!selected) continue;
       var t = (selected.textContent || "").trim().toLowerCase();
-      if (/为你推荐|for you/.test(t)) return true;
-      if (/正在关注|following/.test(t)) return false;
+      var kind = XF.classifyHomeTab(t);
+      if (kind === "forYou") return true;
+      if (kind === "following") return false;
+      if (!kind) {
+        // 文字无法识别（界面语言不在已知范围）时，按位置判断：首页第一个标签是「为你推荐」
+        var idx = Array.prototype.indexOf.call(tabs, selected);
+        if (idx === 0) return true;
+        if (idx === 1) return false;
+      }
       // 选中的是列表等其他标签：不按「正在关注」处理，仍然过滤
       return true;
     }
@@ -149,12 +178,12 @@
 
     var text = document.createElement("span");
     text.className = "xnf-bar-text";
-    text.textContent = "已隐藏：命中「" + label + "」";
+    text.textContent = barText(label);
 
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "xnf-bar-btn";
-    btn.textContent = "显示";
+    btn.textContent = t("barShow");
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -184,7 +213,7 @@
         article.parentElement && article.parentElement.insertBefore(bar, article);
       } else {
         var t = bar.querySelector(".xnf-bar-text");
-        var want = "已隐藏：命中「" + label + "」";
+        var want = barText(label);
         if (t && t.textContent !== want) t.textContent = want;
       }
     } else if (bar) {
